@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Painel demonstrativo de gerenciamento de contatos da Vértice Advocacia.">
+
+    <title>Leads | Vértice Advocacia</title>
+
+    <link rel="stylesheet" href="css/crm.css">
+
+    <script type="module" src="js/crm.js"></script>
+</head>
+
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="login-container" class="login-container">
+
+        <div class="login-box">
+
+            <h1>VÉRTICE</h1>
+            <p>ADVOCACIA</p>
+
+            <h2>Acesso administrativo</h2>
+            <span>Entre com suas credenciais para acessar o CRM.</span>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Entrar</button>
+
+                <p id="login-error"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- PAINEL CRM -->
+    <div class="crm-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="crm-logo">
+                <span>VÉRTICE</span>
+                <small>ADVOCACIA</small>
+            </a>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="sidebar-link">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="crm.html" class="sidebar-link active">
+                    <span>♙</span>
+                    Leads
+                </a>
+
+                <a href="usuarios.html" class="sidebar-link" id="users-menu">
+                    <span>♧</span>
+                    Usuários
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-avatar" id="admin-avatar">U</div>
+
+                <div class="admin-info">
+                    <strong id="admin-name">Carregando...</strong>
+                    <small id="admin-role">Carregando perfil...</small>
+                </div>
+
+            </div>
+
+            <button id="logout-button" class="logout-button">
+                <span>↪</span>
+                Sair da conta
+            </button>
+
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <main class="crm-main">
+
+            <header class="crm-topbar">
+
+                <div>
+                    <span class="breadcrumb">Vértice / Leads</span>
+                    <h1>Gerenciamento de Leads</h1>
+                </div>
+
+                <a href="index.html" class="back-site">
+                    Visualizar site ↗
+                </a>
+
+            </header>
+
+            <!-- TABELA DE LEADS -->
+            <section id="leads" class="crm-leads">
+
+                <div class="crm-section-header">
+
+                    <div>
+                        <h2>Contatos recebidos</h2>
+                        <p>Acompanhe e gerencie os contatos cadastrados.</p>
+                    </div>
+
+                </div>
+
+                <!-- CADASTRO DE LEADS -->
+                <div class="add-lead-section">
+
+                    <h2>Novo lead</h2>
+
+                    <form id="lead-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="lead-name">Nome</label>
+
+                                <input
+                                    type="text"
+                                    id="lead-name"
+                                    required
+                                    placeholder="Nome do contato"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="lead-email">E-mail</label>
+
+                                <input
+                                    type="email"
+                                    id="lead-email"
+                                    required
+                                    placeholder="email@exemplo.com"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="lead-subject">Assunto</label>
+
+                                <select id="lead-subject" required>
+
+                                    <option value="">Selecione um assunto</option>
+                                    <option value="Cargo de confiança">Cargo de confiança</option>
+                                    <option value="Horas extras">Horas extras</option>
+                                    <option value="Direitos trabalhistas">Direitos trabalhistas</option>
+                                    <option value="Outros">Outros</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="lead-status">Status</label>
+
+                                <select id="lead-status">
+
+                                    <option value="Novo">Novo</option>
+                                    <option value="Em atendimento">Em atendimento</option>
+                                    <option value="Concluído">Concluído</option>
+                                    <option value="Perdido">Perdido</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="add-lead-button">
+                            Cadastrar lead
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- FILTROS -->
+                <div class="lead-filters">
+
+                    <input
+                        type="search"
+                        id="search-leads"
+                        placeholder="Pesquisar por nome ou e-mail..."
+                    >
+
+                    <select id="filter-status">
+
+                        <option value="Todos">Todos os status</option>
+                        <option value="Novo">Novos</option>
+                        <option value="Em atendimento">Em atendimento</option>
+                        <option value="Concluído">Concluídos</option>
+                        <option value="Perdido">Perdidos</option>
+
+                    </select>
+
+                    <select id="filter-assigned-to">
+
+                        <option value="Todos">Todos os responsáveis</option>
+                        <option value="Sem responsável">Sem responsável</option>
+
+                    </select>
+
+                </div>
+
+                <!-- TABELA -->
+                <div class="crm-table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>CONTATO</th>
+                                <th>ASSUNTO</th>
+                                <th>DATA</th>
+                                <th>RESPONSÁVEL</th>
+                                <th>STATUS</th>
+                                <th>AÇÕES</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="leads-list"></tbody>
+
+                    </table>
+
+                    <div id="empty-message" class="empty-message">
+
+                        <span>♙</span>
+                        <strong>Nenhum contato cadastrado</strong>
+                        <p>Os novos contatos aparecerão aqui.</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="crm-footer">
+
+                <span>Vértice Advocacia · Projeto conceitual</span>
+                <span>CRM Demonstrativo</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- MODAL DE EDIÇÃO DE LEAD -->
+    <div
+        id="edit-lead-modal"
+        class="user-modal"
+        hidden
+    >
+
+        <div class="user-modal-content">
+
+            <div class="user-modal-header">
+
+                <div>
+                    <h2>Editar contato</h2>
+                    <p>Atualize as informações deste lead.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="close-edit-lead-modal"
+                    class="close-modal"
+                    aria-label="Fechar"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+            <form id="edit-lead-form">
+
+                <input
+                    type="hidden"
+                    id="edit-lead-id"
+                >
+
+                <div class="form-group">
+
+                    <label for="edit-lead-name">Nome completo</label>
+
+                    <input
+                        type="text"
+                        id="edit-lead-name"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="edit-lead-email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="edit-lead-email"
+                        maxlength="254"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="edit-lead-phone">Telefone</label>
+
+                    <input
+                        type="tel"
+                        id="edit-lead-phone"
+                        maxlength="30"
+                        placeholder="Telefone do contato"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="edit-lead-subject">Assunto</label>
+
+                    <input
+                        type="text"
+                        id="edit-lead-subject"
+                        maxlength="100"
+                        placeholder="Assunto do contato"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="edit-lead-message">Mensagem</label>
+
+                    <textarea
+                        id="edit-lead-message"
+                        maxlength="2000"
+                        rows="5"
+                        placeholder="Mensagem enviada pelo contato"
+                        style="width: 100%; padding: 12px 14px; border: 1px solid #dfe3e9; border-radius: 8px; font-size: 14px; color: #344054; background: #fff; resize: vertical; min-height: 100px; box-sizing: border-box;"
+                    ></textarea>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="edit-lead-status">Status do atendimento</label>
+
+                    <select id="edit-lead-status" required>
+
+                        <option value="Novo">Novo</option>
+                        <option value="Em atendimento">Em atendimento</option>
+                        <option value="Concluído">Concluído</option>
+                        <option value="Perdido">Perdido</option>
+
+                    </select>
+
+                </div>
+
+                <!-- RESPONSÁVEL PELO LEAD -->
+                <div class="form-group" id="edit-lead-assignee-group" hidden>
+
+                    <label for="edit-lead-assigned-to">
+                        Responsável pelo atendimento
+                    </label>
+
+                    <select id="edit-lead-assigned-to">
+
+                        <option value="">Sem responsável</option>
+
+                    </select>
+
+                    <small>
+                        Selecione o atendente responsável por este contato.
+                    </small>
+
+                </div>
+
+                <p
+                    id="edit-lead-message-status"
+                    role="status"
+                ></p>
+
+                <div class="user-modal-actions">
+
+                    <button
+                        type="button"
+                        id="cancel-edit-lead"
+                        class="cancel-button"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="save-edit-lead"
+                        class="save-button"
+                    >
+                        Salvar alterações
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- FIREBASE -->
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+
+</html>

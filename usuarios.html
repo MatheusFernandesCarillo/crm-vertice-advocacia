@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Gerenciamento de usuários da Vértice Advocacia.">
+
+    <title>Usuários | Vértice Advocacia</title>
+
+    <link rel="stylesheet" href="css/crm.css">
+</head>
+
+<body data-page="users">
+
+    <!-- LOGIN -->
+    <div id="login-container" class="login-container">
+
+        <div class="login-box">
+
+            <h1>VÉRTICE</h1>
+            <p>ADVOCACIA</p>
+
+            <h2>Acesso administrativo</h2>
+            <span>Entre com suas credenciais para continuar.</span>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="login-email">E-mail</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Senha</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Entrar</button>
+
+                <p id="login-error"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- PAINEL -->
+    <div class="crm-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="crm-logo">
+                <span>VÉRTICE</span>
+                <small>ADVOCACIA</small>
+            </a>
+
+            <div class="sidebar-label">MENU PRINCIPAL</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="sidebar-link">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="crm.html" class="sidebar-link">
+                    <span>♙</span>
+                    Leads
+                </a>
+
+                <a href="usuarios.html" class="sidebar-link active">
+                    <span>♧</span>
+                    Usuários
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-avatar" id="admin-avatar">U</div>
+
+                <div class="admin-info">
+                    <strong id="admin-name">Carregando...</strong>
+                    <small id="admin-role">Carregando perfil...</small>
+                </div>
+
+            </div>
+
+            <button id="logout-button" class="logout-button">
+                <span>↪</span>
+                Sair da conta
+            </button>
+
+        </aside>
+
+        <!-- CONTEÚDO -->
+        <main class="crm-main">
+
+            <header class="crm-topbar">
+
+                <div>
+                    <span class="breadcrumb">Vértice / Administração</span>
+                    <h1>Gerenciamento de usuários</h1>
+                </div>
+
+                <a href="index.html" class="back-site">
+                    Visualizar site ↗
+                </a>
+
+            </header>
+
+            <!-- INTRODUÇÃO -->
+            <section class="crm-leads">
+
+                <div class="crm-section-header">
+                    <div>
+                        <h2>Equipe e acessos</h2>
+                        <p>Gerencie os usuários que possuem acesso ao CRM.</p>
+                    </div>
+                </div>
+
+                <!-- CADASTRO -->
+                <div class="add-lead-section">
+
+                    <h2>Novo usuário</h2>
+
+                    <p>
+                        Cadastre um novo membro da equipe e defina
+                        suas permissões de acesso.
+                    </p>
+
+                    <form id="user-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="user-name">Nome completo</label>
+                                <input
+                                    type="text"
+                                    id="user-name"
+                                    placeholder="Nome do usuário"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-email">E-mail</label>
+                                <input
+                                    type="email"
+                                    id="user-email"
+                                    placeholder="email@exemplo.com"
+                                    maxlength="254"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-password">Senha inicial</label>
+                                <input
+                                    type="password"
+                                    id="user-password"
+                                    placeholder="Mínimo de 8 caracteres"
+                                    minlength="8"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="user-role">Perfil de acesso</label>
+
+                                <select id="user-role" required>
+                                    <option value="">Selecione um perfil</option>
+                                    <option value="admin">Administrador</option>
+                                    <option value="attendant">Atendente</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="add-lead-button"
+                            id="create-user-button"
+                        >
+                            Cadastrar usuário
+                        </button>
+
+                        <p id="user-message" role="status"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- LISTAGEM DE USUÁRIOS -->
+                <div class="users-list-section">
+
+                    <div class="users-list-header">
+
+                        <div>
+                            <h2>Usuários cadastrados</h2>
+                            <p>Visualize os membros da equipe e seus níveis de acesso.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="refresh-users-button"
+                            class="add-lead-button"
+                        >
+                            Atualizar lista
+                        </button>
+
+                    </div>
+
+                    <div class="users-list-info">
+                        <span id="users-count">Carregando usuários...</span>
+                    </div>
+
+                    <p id="users-loading">Carregando usuários...</p>
+
+                    <p id="users-error" role="alert"></p>
+
+                    <p id="users-empty" hidden>
+                        Nenhum usuário cadastrado.
+                    </p>
+
+                    <div class="users-table-wrapper">
+
+                        <table class="users-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>E-mail</th>
+                                    <th>Perfil</th>
+                                    <th>Status</th>
+                                    <th>Cadastrado em</th>
+                                    <th>Último acesso</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="users-table-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+                <!-- REDISTRIBUIÇÃO DE LEADS -->
+                <div class="users-list-section">
+
+                    <div class="users-list-header">
+
+                        <div>
+                            <h2>Redistribuição de leads</h2>
+                            <p>
+                                Transfira os leads de um atendente para outro
+                                quando necessário.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form id="redistribute-leads-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="redistribute-from">
+                                    Atendente atual
+                                </label>
+
+                                <select id="redistribute-from" required>
+                                    <option value="">Selecione o atendente</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="redistribute-to">
+                                    Novo responsável
+                                </label>
+
+                                <select id="redistribute-to" required>
+                                    <option value="">Selecione o novo responsável</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <p id="redistribute-leads-count">
+                            Selecione um atendente para consultar seus leads.
+                        </p>
+
+                        <button
+                            type="submit"
+                            id="redistribute-leads-button"
+                            class="add-lead-button"
+                            disabled
+                        >
+                            Transferir leads
+                        </button>
+
+                        <p id="redistribute-leads-message" role="status"></p>
+
+                    </form>
+
+                </div>
+
+                <!-- HISTÓRICO DE ATIVIDADES -->
+                <div class="users-list-section audit-section">
+
+                    <div class="users-list-header">
+
+                        <div>
+                            <h2>Histórico de atividades</h2>
+                            <p>Acompanhe as ações realizadas pelos administradores.</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="refresh-audit-button"
+                            class="add-lead-button"
+                        >
+                            Atualizar histórico
+                        </button>
+
+                    </div>
+
+                    <div class="users-list-info">
+                        <span id="audit-count">Carregando histórico...</span>
+                    </div>
+
+                    <p id="audit-loading">Carregando atividades...</p>
+
+                    <p id="audit-error" role="alert"></p>
+
+                    <p id="audit-empty" hidden>
+                        Nenhuma atividade registrada ainda.
+                    </p>
+
+                    <div class="users-table-wrapper">
+
+                        <table class="users-table audit-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Atividade</th>
+                                    <th>Responsável</th>
+                                    <th>Detalhes</th>
+                                    <th>Data e horário</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="audit-table-body"></tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- EXPANDIR HISTÓRICO -->
+                    <div class="audit-expand-container">
+
+                        <button
+                            type="button"
+                            id="audit-expand-button"
+                            class="add-lead-button"
+                            hidden
+                        >
+                            Ver todo o histórico
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- MODAL DE EDIÇÃO DE USUÁRIO -->
+                <div id="edit-user-modal" class="user-modal" hidden>
+
+                    <div class="user-modal-content">
+
+                        <div class="user-modal-header">
+
+                            <div>
+                                <h2>Editar usuário</h2>
+                                <p>Atualize os dados e as permissões do membro.</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="close-edit-modal"
+                                class="user-modal-close"
+                                aria-label="Fechar"
+                            >
+                                &times;
+                            </button>
+
+                        </div>
+
+                        <form id="edit-user-form">
+
+                            <input type="hidden" id="edit-user-uid">
+
+                            <div class="form-group">
+                                <label for="edit-user-name">Nome completo</label>
+                                <input
+                                    type="text"
+                                    id="edit-user-name"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="edit-user-role">Perfil de acesso</label>
+
+                                <select id="edit-user-role" required>
+                                    <option value="admin">Administrador</option>
+                                    <option value="attendant">Atendente</option>
+                                </select>
+                            </div>
+
+                            <p id="edit-user-message" role="alert"></p>
+
+                            <div class="user-modal-actions">
+
+                                <button
+                                    type="button"
+                                    id="cancel-edit-user"
+                                    class="user-modal-cancel"
+                                >
+                                    Cancelar
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    id="save-edit-user"
+                                    class="add-lead-button"
+                                >
+                                    Salvar alterações
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="crm-footer">
+                <span>Vértice Advocacia · Projeto conceitual</span>
+                <span>Gerenciamento de usuários</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- AUTENTICAÇÃO E GERENCIAMENTO -->
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/users.js"></script>
+
+</body>
+
+</html>

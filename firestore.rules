@@ -1,0 +1,115 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ========================================
+    // VERIFICAÇÃO DE PERMISSÕES
+    // ========================================
+
+    function isRootAdmin() {
+      return request.auth != null
+        && request.auth.uid in [
+          "Vd8Wyojs3fp8msBhrVEfTwA71vpt",
+          "LkpNHdWiiPSSW3Hl8TBiiMCu2jK2"
+        ];
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && (
+          isRootAdmin()
+          || request.auth.token.role == "admin"
+        );
+    }
+
+    // ========================================
+    // VALIDAÇÃO DOS LEADS
+    // ========================================
+
+    function validLead() {
+      return request.resource.data.keys().hasAll([
+        'name',
+        'email',
+        'subject',
+        'status',
+        'date'
+      ])
+
+      && request.resource.data.keys().hasOnly([
+        'name',
+        'email',
+        'phone',
+        'subject',
+        'message',
+        'status',
+        'date'
+      ])
+
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.name.size() <= 100
+
+      && request.resource.data.email is string
+      && request.resource.data.email.size() > 0
+      && request.resource.data.email.size() <= 254
+
+      && (
+        !request.resource.data.keys().hasAny(['phone'])
+        || (
+          request.resource.data.phone is string
+          && request.resource.data.phone.size() <= 30
+        )
+      )
+
+      && request.resource.data.subject is string
+      && request.resource.data.subject.size() <= 100
+
+      && (
+        !request.resource.data.keys().hasAny(['message'])
+        || (
+          request.resource.data.message is string
+          && request.resource.data.message.size() <= 2000
+        )
+      )
+
+      && request.resource.data.status in [
+        'Novo',
+        'Em atendimento',
+        'Concluído',
+        'Perdido'
+      ]
+
+      && request.resource.data.date is string;
+    }
+
+    // ========================================
+    // COLEÇÃO DE LEADS
+    // ========================================
+
+    match /leads/{leadId} {
+
+      // Permite somente o envio público de novos leads.
+      allow create: if request.auth == null
+        && validLead()
+        && request.resource.data.status == 'Novo';
+
+      // Toda leitura e alteração passa pelas Cloud Functions.
+      allow read, update, delete: if false;
+    }
+
+    // ========================================
+    // HISTÓRICO DE AUDITORIA
+    // ========================================
+
+    match /auditLogs/{logId} {
+
+      // Somente administradores podem consultar.
+      allow read: if isAdmin();
+
+      // Criação e alterações feitas pelo backend.
+      allow create, update, delete: if false;
+    }
+  }
+}
